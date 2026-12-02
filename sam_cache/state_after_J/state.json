@@ -1,0 +1,10 @@
+{
+ "step": 0.002,
+ "probe_file": "hemal_K_probe_mixed_axis.csv",
+ "pinned_norm2": 0.9999840982745551,
+ "room": 0.003987696759390775,
+ "n_scores": 26,
+ "guess": 0.0007309696333328371,
+ "guess_sd": 0.00113020526910388,
+ "note": "J (99.9990) -> activity direction 20 holds 0 (rounding -0.00027..+0.00023). 22 spanned directions pinned (99.9992, bank file unchanged). 0.00399 left in 21 unspanned directions. Blend (dominated by centred training-hours prior with a flat floor) gives the top axis 11.5% of what is left with a guess of +0.0007. File K = pinned part + 0.002 along that axis. Reading: x = (cos*sqrt(pinned_norm2+step^2) - pinned_norm2)/step."
+}

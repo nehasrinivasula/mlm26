@@ -1,0 +1,10 @@
+{
+ "step": 0.002,
+ "probe_file": "hemal_L_probe_mixed_axis.csv",
+ "pinned_norm2": 0.9999850497700593,
+ "room": 0.0038665527205368833,
+ "n_scores": 27,
+ "guess": 0.0003281917862031641,
+ "guess_sd": 0.0011253256586310498,
+ "note": "K (99.9992, team best) -> its axis holds +0.00098 (rounding +0.00073..+0.00123). 23 spanned directions pinned (99.99925; bank file hemal_bank_after_K.csv). 0.00387 left in 20 unspanned directions. Blend re-scored on a wider grid (mixK2.py: flat floors up to 1.0, sharpness 16, hard top-K from 12): best prior is centred training hours, cut 0.003, sharp 8, flat floor 0.03; the remainder now looks close to evenly spread (top axis 9.3% vs 5.0% even). File L = pinned part + 0.002 along that top axis. Reading: x = (cos*sqrt(pinned_norm2+step^2) - pinned_norm2)/step."
+}

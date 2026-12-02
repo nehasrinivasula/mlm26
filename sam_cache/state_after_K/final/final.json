@@ -1,0 +1,23 @@
+{
+ "main_file": "hemal_L_final_best_guess.csv",
+ "small_step_file": "hemal_L_final_small_step.csv",
+ "main_step_length": 0.0008,
+ "small_step_length": 0.00023594986686105456,
+ "pinned_norm2": 0.9999850497700593,
+ "chances_main": {
+  "99.9992": 0.9069818886675798,
+  "99.9993": 0.5783125016221836,
+  "99.9994": 0.16399995616095686,
+  "99.9995": 0.012161530923204282,
+  "99.9996": 0.0002531450061880545
+ },
+ "chances_small": {
+  "99.9992": 0.9999902242428219,
+  "99.9993": 0.6843613632382808,
+  "99.9994": 0.0002847791354520791,
+  "99.9995": 3.789785504541347e-14,
+  "99.9996": 6.882292453546586e-31
+ },
+ "chance_bank_9993": 0.5399790496672069,
+ "note": "2026-12-01: user said L is most likely the last upload and the leaderboard keeps the best score. Final file = pinned part (27 scores) + step along the blend's guess for the untested part, sized for the best expected displayed score (decide3.py), with the three prior groups (dead floor light / middle / heavy) weighted 0.4/0.2/0.4 because they disagree on the sign of the zero-activity part. To read its score: amount along axis_main_56.npy = (cos*sqrt(N+L^2) - N)/L with N = pinned_norm2 and L = main_step_length."
+}

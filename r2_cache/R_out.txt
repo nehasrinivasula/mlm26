@@ -1,0 +1,83 @@
+bugged NSE 0.6793 bias +0.003212; fc6 repair NSE 0.6817 bias +0.000152; ||dW||=0.3904
+decoy masks: {'fc4': 40, 'fc5': 99}
+dead units per layer: {'fc1': 0, 'fc2': 1, 'fc3': 6, 'fc4': 6, 'fc5': 11, 'fc6': 18}
+
+=== 1. Balance fingerprint (log10 n_in/n_out; decoys masked; fc2#36 undone) ===
+[balance bugged]  fc1: med|log10|=0.063 n>1.5x=0 sum|in2-out2|=0.150 | fc2: med|log10|=0.009 n>1.5x=0 sum|in2-out2|=0.026 | fc3: med|log10|=0.003 n>1.5x=0 sum|in2-out2|=0.009 | fc4: med|log10|=0.011 n>1.5x=0 sum|in2-out2|=0.027 | fc5: med|log10|=0.039 n>1.5x=6 sum|in2-out2|=0.203 | fc6: med|log10|=0.128 n>1.5x=15 sum|in2-out2|=0.440
+[balance fc6 repair]  fc1: med|log10|=0.063 n>1.5x=0 sum|in2-out2|=0.150 | fc2: med|log10|=0.009 n>1.5x=0 sum|in2-out2|=0.026 | fc3: med|log10|=0.003 n>1.5x=0 sum|in2-out2|=0.009 | fc4: med|log10|=0.011 n>1.5x=0 sum|in2-out2|=0.027 | fc5: med|log10|=0.032 n>1.5x=2 sum|in2-out2|=0.065 | fc6: med|log10|=0.137 n>1.5x=9 sum|in2-out2|=0.246
+fc6 rows R9 ratio bugged: [2.12 2.41 2.07 2.4  1.97 2.13 2.31 2.17 2.29]  repaired: [1.36 1.51 1.32 1.47 1.28 1.32 1.43 1.37 1.41]
+fc5 units U5 ratio bugged: [0.44 0.09 0.58 0.61 0.35 0.21]  repaired: [0.91 0.3  0.59 0.89 0.82 0.6 ]
+fc6 row norms: R9 [0.203 0.192 0.204 0.171 0.243 0.22  0.201 0.205 0.221]; other live rows median 0.093, 90th pct 0.166, max 0.206
+fc6 out.weight for R9: [0.096 0.08  0.099 0.071 0.123 0.103 0.087 0.095 0.096]; |out.w| of other live rows median 0.077
+pairwise cos among R9 rows: median 0.968 (min 0.926); among other live rows: median 0.772, 95th pct 0.991
+fc5 units in/out (all live, bugged): {np.int64(1): np.float64(0.44), np.int64(10): np.float64(0.09), np.int64(29): np.float64(0.58), np.int64(41): np.float64(0.61), np.int64(47): np.float64(0.35), np.int64(51): np.float64(0.21)}
+fc4 units beyond 1.5x (bugged): {}
+
+=== 2. Could the fc5/fc6 imbalance be a function-preserving RESCALING decoy? ===
+sum|in^2-out^2| (fc4,fc5,fc6 units)  bugged: [0.0266 0.2025 0.4403]
+  after BEST function-preserving rescaling of fc5+fc6 units: [0.0651 0.0708 0.0336]
+  fc6-repaired model: as-is [0.0266 0.0654 0.2459]; best rescaled [0.0741 0.0825 0.0426]
+  scale factors used on R9 fc6 units: [0.71 0.67 0.72 0.66 0.74 0.7  0.68 0.69 0.68]; on U5 fc5 units: [1.29 1.62 1.28 1.16 1.49 1.93]
+  rescaled model: max |pred change| 1.1e-16 (function preserved => bias still +0.003212)
+
+=== 3. Leaderboard: what happens if the scorer drops our matrix into another layer ===
+  fc6_corrected  -> fc2: NSE  +0.1676  bias -0.00664  ||M - fc2_bug||_F =   3.016  (||fc2_bug||_F=2.940)
+  C1=bugged fc6  -> fc2: NSE  +0.2188  bias -0.00528  ||M - fc2_bug||_F =   3.044  (||fc2_bug||_F=2.940)
+  fc6_corrected  -> fc3: NSE  +0.1638  bias -0.01062  ||M - fc3_bug||_F =   0.917  (||fc3_bug||_F=0.711)
+  C1=bugged fc6  -> fc3: NSE  +0.2815  bias -0.00887  ||M - fc3_bug||_F =   0.965  (||fc3_bug||_F=0.711)
+  fc6_corrected  -> fc4: NSE  -0.0263  bias -0.01308  ||M - fc4_bug||_F =  31.639  (||fc4_bug||_F=31.631)
+  C1=bugged fc6  -> fc4: NSE  +0.0337  bias -0.01239  ||M - fc4_bug||_F =  31.641  (||fc4_bug||_F=31.631)
+  fc6_corrected  -> fc5: NSE  -0.1042  bias -0.01405  ||M - fc5_bug||_F =   2.182  (||fc5_bug||_F=2.114)
+  C1=bugged fc6  -> fc5: NSE  -0.1168  bias -0.01423  ||M - fc5_bug||_F =   2.236  (||fc5_bug||_F=2.114)
+  fc6_corrected  -> fc6: NSE  +0.6817  bias +0.00015  ||M - fc6_bug||_F =   0.390  (||fc6_bug||_F=0.848)
+  C1=bugged fc6  -> fc6: NSE  +0.6793  bias +0.00321  ||M - fc6_bug||_F =   0.000  (||fc6_bug||_F=0.848)
+  Part1 = 50*leak*skill*surgical. Primary-C1 = 64.6185-31.7049 = 32.91 > 0 requires skill>0 (NSE drop <10%) and surgical>0 (||dW|| < 4x true) in the scored layer.
+
+=== 4. Minimum-norm edits that remove the train bias, per parameter block ===
+  fc2.weight ||d||=0.1288 rank1 share=1.000 NSE 0.6730 bias +0.000168 | corr(removed water, fc6-repair removed water)=+0.919 | fc4-6 sum|in2-out2| 0.669
+  fc3.weight ||d||=0.0350 rank1 share=1.000 NSE 0.6749 bias +0.000168 | corr(removed water, fc6-repair removed water)=+0.942 | fc4-6 sum|in2-out2| 0.669
+  fc4.weight ||d||=0.1301 rank1 share=1.000 NSE 0.6770 bias +0.000168 | corr(removed water, fc6-repair removed water)=+0.942 | fc4-6 sum|in2-out2| 0.787
+  fc5.weight ||d||=0.1057 rank1 share=0.999 NSE 0.6859 bias +0.000168 | corr(removed water, fc6-repair removed water)=+0.973 | fc4-6 sum|in2-out2| 0.887
+  fc6.weight ||d||=0.0562 rank1 share=0.930 NSE 0.6914 bias +0.000173 | corr(removed water, fc6-repair removed water)=+0.695 | fc4-6 sum|in2-out2| 0.613
+  out.weight ||d||=0.0320 rank1 share=1.000 NSE 0.6924 bias +0.000168 | corr(removed water, fc6-repair removed water)=+0.977 | fc4-6 sum|in2-out2| 0.671
+  fc5.bias   ||d||=0.0202 rank1 share=1.000 NSE 0.6895 bias +0.000168 | corr(removed water, fc6-repair removed water)=+0.374 | fc4-6 sum|in2-out2| 0.669
+  fc6.bias   ||d||=0.0096 rank1 share=1.000 NSE 0.6873 bias +0.000168 | corr(removed water, fc6-repair removed water)=-0.416 | fc4-6 sum|in2-out2| 0.670
+  out.bias   ||d||=0.0030 rank1 share=1.000 NSE 0.6908 bias +0.000168 | corr(removed water, fc6-repair removed water)=-0.043 | fc4-6 sum|in2-out2| 0.669
+  reference: bugged fc4-6 sum|in2-out2| 0.669; with our fc6 repair 0.338
+
+=== 5. Min-norm fc5.weight edit that REPRODUCES the fc6 repair's hour-by-hour effect (ridge path) ===
+  fc5.weight lam=0.1: ||d||=0.248 rank1=0.84 leak-signal explained=0.996 NSE 0.6832 bias +0.000111 fc4-6 imbalance 0.767
+  fc5.weight lam=0.01: ||d||=0.384 rank1=0.69 leak-signal explained=0.999 NSE 0.6823 bias +0.000150 fc4-6 imbalance 0.820
+  fc5.weight lam=0.001: ||d||=0.559 rank1=0.50 leak-signal explained=1.000 NSE 0.6819 bias +0.000153 fc4-6 imbalance 1.038
+     fc5-edit read dir (fc4 space) vs our DIR (fc5 space) |cos| = 0.324; fc5-edit write dir (fc5 space) vs DIR |cos| = 0.568
+  fc4.weight lam=0.1: ||d||=0.182 rank1=0.99 leak-signal explained=0.921 NSE 0.6794 bias +0.000211 fc4-6 imbalance 0.830
+  fc4.weight lam=0.01: ||d||=0.408 rank1=0.78 leak-signal explained=0.927 NSE 0.6796 bias +0.000205 fc4-6 imbalance 0.954
+  fc4.weight lam=0.001: ||d||=0.932 rank1=0.84 leak-signal explained=0.928 NSE 0.6789 bias +0.000349 fc4-6 imbalance 1.369
+  fc6.bias   lam=0.1: ||d||=0.267 rank1=1.00 leak-signal explained=0.986 NSE 0.6821 bias +0.000151 fc4-6 imbalance 0.776
+  fc6.bias   lam=0.01: ||d||=0.324 rank1=1.00 leak-signal explained=0.989 NSE 0.6817 bias +0.000153 fc4-6 imbalance 0.816
+  fc6.bias   lam=0.001: ||d||=0.330 rank1=1.00 leak-signal explained=0.989 NSE 0.6817 bias +0.000152 fc4-6 imbalance 0.821
+  fc5.bias   lam=0.1: ||d||=0.372 rank1=1.00 leak-signal explained=0.904 NSE 0.6795 bias +0.000496 fc4-6 imbalance 0.876
+  fc5.bias   lam=0.01: ||d||=0.489 rank1=1.00 leak-signal explained=0.910 NSE 0.6783 bias +0.000490 fc4-6 imbalance 1.008
+  fc5.bias   lam=0.001: ||d||=0.505 rank1=1.00 leak-signal explained=0.910 NSE 0.6781 bias +0.000496 fc4-6 imbalance 1.028
+
+=== 6. Bias-vector hypotheses ===
+  water removed by fc6 repair: mean 0.003060, std 0.005208, CV 1.70, min -0.000461, max 0.096873, corr with obs flow +0.81
+  out.bias shift by -0.003044: NSE 0.6908 bias +0.000168 (vs fc6 repair NSE 0.6817)
+  fc6.bias of R9 rows: [0.004 0.011 0.004 0.004 0.004 0.002 0.01  0.005 0.008]; |fc6.bias| other live rows median 0.022
+  share of R9 rows' squared in-norm that is bias: [0.    0.003 0.    0.    0.    0.    0.003 0.001 0.001]
+
+figure: /private/tmp/claude-501/-Users-hemalnayyar/faf97f28-9d2f-44a2-9357-8327c75c7d16/scratchpad/r2/R/balance_fc4_fc6.png
+
+=== 7. Null/discrimination checks for the rescaling attack ===
+  rescale units of fc3,fc4: sum|in2-out2| on ['fc2', 'fc3', 'fc4'] before [8.2084 0.0278 0.0266] after [8.1964 0.0337 0.0118]
+  rescale units of fc4,fc5: sum|in2-out2| on ['fc3', 'fc4', 'fc5'] before [0.0278 0.0266 0.2025] after [0.0216 0.0136 0.009 ]
+  Does the min-norm bias fix in layer k make that layer MORE or LESS balanced (clean = bugged + fix)?
+    fc2.weight: units fc1,fc2 imbalance bugged [0.1504 0.0262] -> after fix [0.3103 0.0951]
+    fc3.weight: units fc2,fc3 imbalance bugged [0.0262 0.0091] -> after fix [0.0387 0.0282]
+    fc4.weight: units fc3,fc4 imbalance bugged [0.0091 0.0266] -> after fix [0.1728 0.1443]
+    fc5.weight: units fc4,fc5 imbalance bugged [0.0266 0.2025] -> after fix [0.1401 0.3066]
+    fc6.weight: units fc5,fc6 imbalance bugged [0.2025 0.4403] -> after fix [0.1746 0.4118]
+  Balance of every saved fc6 repair variant:
+    primary_fc6_corrected                ||dW||=0.390 NSE 0.6817 bias +0.000152 fc4/5/6 imbalance [0.0266 0.0654 0.2459]
+    agentE_fc6_corrected_balance         ||dW||=0.221 NSE 0.6927 bias +0.000230 fc4/5/6 imbalance [0.0266 0.0766 0.3147]
+    agentA_fc6_corrected_jointbalance    ||dW||=0.301 NSE 0.6930 bias +0.000188 fc4/5/6 imbalance [0.0266 0.0239 0.2885]

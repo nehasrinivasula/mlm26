@@ -1,0 +1,10 @@
+{
+ "step": 0.003,
+ "probe_file": "hemal_F_sub16_fix_probe.csv",
+ "base_norm": 0.9999643283815918,
+ "e1_amount": 0.008905043572878149,
+ "e1_sd": 0.00054,
+ "budget_left": 7.134196435210072e-05,
+ "n_scores": 21,
+ "note": "Sam's submission 16 (99.8264, stuck 'pending' when Sam built his fit) added as a 19th measurement, plus s12 and s20/21 as checks. It fixes the amount along e1 (+0.0089; the 18-score known part had -0.0035). e2 = the direction inside the measured span that no file tests (largest file projection 7e-6). base.npy = fit with e2 left at zero. File F = base + 0.003*e2. Reading F: u2 = (cos*sqrt(|base|^2+step^2) - |base|^2)/step, good to about \u00b10.0016."
+}

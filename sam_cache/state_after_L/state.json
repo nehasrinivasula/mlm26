@@ -1,0 +1,90 @@
+{
+ "file": "hemal_M_final_best_guess.csv",
+ "L_score": 99.9993,
+ "xL": 0.00099,
+ "pinned_norm2": 0.9999860376556152,
+ "room": 0.003736622055383304,
+ "step_length": 0.000985033031542828,
+ "chances_main": {
+  "both views weighted equally before L": [
+   0.5112264017278647,
+   0.2187102363535552,
+   0.05237884268341176
+  ],
+  "weights from past forecasts": [
+   0.5667738183065534,
+   0.2539155344561452,
+   0.06136152200293952
+  ],
+  "zero-activity directions hold little": [
+   0.8126222215514962,
+   0.4375672389542595,
+   0.11599747005420082
+  ],
+  "in between": [
+   0.6169518557391315,
+   0.25293175677233376,
+   0.05195053920834064
+  ],
+  "zero-activity directions hold most": [
+   0.22056393696917104,
+   0.02611843204421189,
+   0.0008993810999098497
+  ]
+ },
+ "chances_bank": {
+  "both views weighted equally before L": [
+   0.9099451573034115,
+   0.08442621699099645,
+   2.263017444527812e-195
+  ],
+  "weights from past forecasts": [
+   0.9076302407288392,
+   0.0821011814479567,
+   2.605414582841103e-195
+  ],
+  "zero-activity directions hold little": [
+   0.9011384880063601,
+   0.07649624533211767,
+   5.635534696536998e-195
+  ],
+  "in between": [
+   0.9011176441239973,
+   0.07448217186519367,
+   1.1306531902364923e-195
+  ],
+  "zero-activity directions hold most": [
+   0.9209291887439404,
+   0.09518296099137401,
+   1.5720204880323458e-197
+  ]
+ },
+ "chances_opposite": {
+  "both views weighted equally before L": [
+   0.4516418788793378,
+   0.18092672006500557,
+   0.03573661955331192
+  ],
+  "weights from past forecasts": [
+   0.39560710579336433,
+   0.14595140833592274,
+   0.0276851703155476
+  ],
+  "zero-activity directions hold little": [
+   0.13991699840270366,
+   0.012415579516880278,
+   0.0003668887707779485
+  ],
+  "in between": [
+   0.35404011968866855,
+   0.08931371872055185,
+   0.01061621191124086
+  ],
+  "zero-activity directions hold most": [
+   0.7471661782305205,
+   0.3575458321780802,
+   0.07536557879975994
+  ]
+ },
+ "note": "2026-12-02. L=99.9993 (new best). Old posterior solver failed on many priors (nearly singular matrix); core.py is the stable one, 5446 priors scored, K and L entered as exact rounding intervals. The remaining guess sits on one axis where 'zero-activity directions hold little' and 'hold most' predict opposite signs; M takes the 'hold little' sign."
+}

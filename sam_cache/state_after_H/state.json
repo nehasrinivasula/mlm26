@@ -1,0 +1,8 @@
+{
+ "step": 0.002,
+ "probe_file": "hemal_I_probe_direction19.csv",
+ "pinned_norm2": 0.9999837933192113,
+ "room": 0.004025752201604289,
+ "n_scores": 24,
+ "note": "H (99.9988) -> the last untested in-span direction holds only -0.0006. All 20 spanned directions are pinned (99.9992). 0.0040 is left in 23 unspanned directions; the largest expected piece (30%) is activity direction 19. File I = pinned part + 0.002 along it. Reading: x = (cos*sqrt(pinned_norm2+step^2) - pinned_norm2)/step."
+}

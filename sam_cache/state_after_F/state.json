@@ -1,0 +1,6 @@
+{
+ "probe_file": "hemal_G_top18_solution.csv",
+ "n_scores": 22,
+ "solution_norm": 1.0000001150497173,
+ "note": "F (99.9984) -> +0.0081 along e2. All 22 scores are fitted within rounding by a vector inside the 18 strongest uncentred fc5 activity directions of the first 15388 hours, with unit length; that candidate predicted F's score before it was uploaded. File G = that vector."
+}

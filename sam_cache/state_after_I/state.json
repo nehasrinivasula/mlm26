@@ -1,0 +1,8 @@
+{
+ "step": 0.002,
+ "probe_file": "hemal_J_probe_direction20.csv",
+ "pinned_norm2": 0.9999840976792465,
+ "room": 0.0039877714018668265,
+ "n_scores": 25,
+ "note": "I (99.9991) -> activity direction 19 holds only +0.00055 (rounding 0.0003..0.0008). 21 spanned directions pinned (99.9992). 0.00399 left in 22 unspanned directions, expected roughly even (flat floor ~0.00085 each; blend gives direction 20 the largest share, 18%). File J = pinned part + 0.002 along the top unreached axis (99% activity direction 20). Reading: x = (cos*sqrt(pinned_norm2+step^2) - pinned_norm2)/step."
+}

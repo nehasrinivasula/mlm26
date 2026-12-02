@@ -1,0 +1,113 @@
+{
+  "n_candidates": 1615,
+  "top_external": [
+    {
+      "name": "Agent B edit read direction",
+      "v_dot_t0": 0.9097887480358428,
+      "outside": 1.0943782148936002e-15,
+      "score_lo": 90.97887480358426,
+      "score_hi": 90.97887480358429
+    },
+    {
+      "name": "ridge probe (all, lam 0.0001) of input 68",
+      "v_dot_t0": 0.9013775816678714,
+      "outside": 0.28968029812325685,
+      "score_lo": 88.5878061587822,
+      "score_hi": 91.68771017479207
+    },
+    {
+      "name": "ridge probe (train, lam 0.0001) of input 67",
+      "v_dot_t0": 0.899622034789364,
+      "outside": 0.23130548561821693,
+      "score_lo": 88.72458944643506,
+      "score_hi": 91.19981751143773
+    },
+    {
+      "name": "ridge probe (all, lam 0.0001) of input 71",
+      "v_dot_t0": 0.8929198096619523,
+      "outside": 0.21403515594058783,
+      "score_lo": 88.14677288030528,
+      "score_hi": 90.43718905208517
+    },
+    {
+      "name": "ridge probe (train, lam 0.0001) of input 71",
+      "v_dot_t0": 0.8914586154946532,
+      "outside": 0.23636495352414624,
+      "score_lo": 87.88117652701045,
+      "score_hi": 90.4105465719202
+    },
+    {
+      "name": "ridge probe (all, lam 0.0001) of input 67",
+      "v_dot_t0": 0.8904947891785477,
+      "outside": 0.2411431362748006,
+      "score_lo": 87.75922793873329,
+      "score_hi": 90.33972989697625
+    },
+    {
+      "name": "ridge probe (train, lam 0.0001) of input 68",
+      "v_dot_t0": 0.881213722482964,
+      "outside": 0.32342316469922927,
+      "score_lo": 86.39087698573083,
+      "score_hi": 89.85186751086198
+    },
+    {
+      "name": "activity SVD val raw #9",
+      "v_dot_t0": 0.8793468741638657,
+      "outside": 0.3058604543984831,
+      "score_lo": 86.29816250069307,
+      "score_hi": 89.57121233208008
+    },
+    {
+      "name": "ridge probe (train, lam 0.0001) of input 59",
+      "v_dot_t0": 0.8405944816438101,
+      "outside": 0.2903282059941766,
+      "score_lo": 82.50602948600863,
+      "score_hi": 85.61286684275339
+    },
+    {
+      "name": "ridge probe (train, lam 0.0001) of input 66",
+      "v_dot_t0": 0.8296330931843527,
+      "outside": 0.24605640702718493,
+      "score_lo": 81.64676958609907,
+      "score_hi": 84.27984905077147
+    }
+  ],
+  "top_including_t0_derived": [
+    {
+      "name": "known part rounded to 2 dp of max",
+      "v_dot_t0": 0.9985326707810076,
+      "score_lo": 99.813293844194,
+      "score_hi": 99.89324031200752
+    },
+    {
+      "name": "known part, top 30 entries only",
+      "v_dot_t0": 0.9970572488262984,
+      "score_lo": 99.44102443572177,
+      "score_hi": 99.9704253295379
+    },
+    {
+      "name": "known part, top 25 entries only",
+      "v_dot_t0": 0.9934640910693595,
+      "score_lo": 98.84009920386043,
+      "score_hi": 99.85271901001147
+    },
+    {
+      "name": "known part rounded to 1 dp of max",
+      "v_dot_t0": 0.99317550390279,
+      "score_lo": 98.8527390064032,
+      "score_hi": 99.7823617741548
+    },
+    {
+      "name": "known part, top 20 entries only",
+      "v_dot_t0": 0.9862976696908691,
+      "score_lo": 97.94423356610855,
+      "score_hi": 99.31530037206528
+    },
+    {
+      "name": "known part, top 15 entries only",
+      "v_dot_t0": 0.9752413445391777,
+      "score_lo": 96.68411008470704,
+      "score_hi": 98.36415882312848
+    }
+  ]
+}

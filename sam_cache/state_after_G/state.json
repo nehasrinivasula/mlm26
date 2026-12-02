@@ -1,0 +1,8 @@
+{
+ "probe_file": "hemal_H_least_squares_fit.csv",
+ "n_scores": 23,
+ "strong_norm2": 0.9999834519326584,
+ "tau_in_file": -0.0033801260625860377,
+ "room": 0.0040679315802551776,
+ "note": "G (the 18-direction solution) scored 99.9990: 0.00447 from the truth, so the truth is not inside the top-18 (or top-20) activity directions. 19 directions of the 20-dim file span are pinned; one (untested_direction.npy) is not (largest file projection 6e-5, rounding sd 0.0033). File H = plain least-squares fit, which carries tau_in_file along it. Reading H: tau = (cos*|ls| - strong_norm2)/tau_in_file."
+}

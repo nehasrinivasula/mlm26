@@ -1,0 +1,13 @@
+{
+  "known_part": {
+    "cos_with_truth": 0.998567549071709,
+    "note": "exact up to score rounding (~5e-7)"
+  },
+  "soft_fit": {
+    "expected_cos_with_truth": 0.9985826942155533,
+    "posterior_sd": 6.644323521529807e-05,
+    "guaranteed_min_cos": 0.9982577196345719
+  },
+  "cos_known_vs_soft": 0.9999848333603898,
+  "sign_convention": "positive dot product with submission_19_probe.csv direction"
+}

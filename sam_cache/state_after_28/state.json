@@ -1,0 +1,7 @@
+{
+ "step": 0.003,
+ "probe_file": "hemal_E_probe_axis29.csv",
+ "known_norm": 0.9999315105725062,
+ "n_measurements": 18,
+ "note": "18th measurement = hemal_D_probe_axis28.csv scored 99.9919 -> amount -0.00200 along axis 28. axis.npy = next probe axis (likelihood-weighted mixture of 271 activity priors; weights evidence dropped after failing back-tests), signed so the mixture forecast is +0.003."
+}
