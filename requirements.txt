@@ -1,10 +1,20 @@
+# Core pipeline (pipeline/rebuild_final_file.py, pipeline/run_notebook.py, both pipeline notebooks,
+# trigger_inputs.py, working.ipynb except its sparse-autoencoder cells):
 numpy
 pandas
 scipy
-scikit-learn
 matplotlib
+
+# Notebooks that use scikit-learn or seaborn:
+scikit-learn
+seaborn
+
+# Sparse autoencoders, SHAP and the PyTorch notebooks (working.ipynb stage 06, sparse_autoencoder_test.ipynb,
+# plots.ipynb, try.ipynb, group_members/michal/):
 torch
+shap
+torchlens
+
+# Only if you want to open the notebooks in Jupyter (pipeline/run_notebook.py does not need it):
 jupyter
 ipykernel
-shap
-seaborn

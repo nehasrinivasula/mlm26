@@ -234,6 +234,10 @@ __marimo__/
 *_repaired.npz
 *.npy
 
+# ...except the recorded state that pipeline/ reads: leaderboard-measured directions, fitted vectors and saved
+# repair matrices. These are inputs to the pipeline and cannot be regenerated without the leaderboard.
+!pipeline/**/*.npy
+
 # Scratch space: run artifacts, cached activations, plots for the writeup
 outputs/
 figures/
