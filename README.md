@@ -1,11 +1,11 @@
 # Fixing the Poisoned Well
 
-**Team Antidote:** Siwei Qian, Hemal Nayyar, Sam Devine, Michal Laszkiewicz and Neha Srinivasula.
+**Team Antidote:** Siwei Qian, Hemal Nayyar, Sam Devine, Michal Laszkiewicz, and Neha Srinivasula.
 
 Our work on the Kaggle competition
 [Fixing the Poisoned Well](https://www.kaggle.com/competitions/fixing-the-poisoned-well).
 A small neural network (77 inputs, six hidden layers of 56 ReLU units, one output) predicts hourly
-streamflow for the Hancock catchment in central Wisconsin. Someone edited its weights so that it invents
+streamflow for the Hancock catchment in central Wisconsin. Its weights were edited, resulting in it inventing
 water. The task is to **find the edit, repair it, and recover the hidden "trigger direction"** (a 56-number
 vector) that the edit responds to.
 
